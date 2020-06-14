@@ -2,6 +2,9 @@
 
 The SoundPlayerUI provides a Playback widget styled after the HTML 5 audio player.
 
+
+<img src="https://raw.githubusercontent.com/bsutton/sounds.wiki/master/SoundPlayerUI.png" />
+
 The SoundPlayerUI widget allows you to playback audio from multiple sources:
 * File
 * Asset
