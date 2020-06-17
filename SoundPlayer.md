@@ -1,0 +1,166 @@
+# SoundPlayer
+
+The `SoundPlayer` class provide an API for playing audio.
+
+The `SoundPlayer` provides detailed control over audio playback (pause/resume/seek) including monitoring playback progress.
+
+The `SoundPlayer` operates in one of two modes:
+
+| Type | Constructor | Description |
+| --- | --- | --- |
+| Headless | SoundPlayer.noUI() | audio is played back with no UI. You need to build your own UI to control playback. |
+| OS Shade | SoundPlayer.withUI() | the OS's built in media player (often referred to as the Shade) is displayed allowing audio playback to be controlled. Using the Shade allows the user to control the audio even if their phone is locked. |
+
+A `SoundPlayer` can be reused to play mulitiple audio tracks. This is particularly useful if you are using the `SoundPlayer.withUI()` constructor as it means you can transition from one `Track` to the next track with the OS' media player 'flickering' as you change tracks.
+
+
+## Alternatives
+If you simply want to play an audio file from start to end with control (e.g. play a beep) the you should consider using [QuickPlay](QuickPlay).
+
+If you need a Widget to allow the user to control playback then use [SoundPlayerUI.noUI()](SoundPlayerUI).
+
+If you need to play audio and allow the user to control the audio via the OS's Shade (the OS' built in audio controller) then use [SoundPlayerUI.withUI()].
+
+
+# Headless Playback (no UI)
+The `SoundPlayer` uses the `Track` class as the source of audio. 
+
+To playback a headless `Track` (i.e. without a UI)
+
+```dart
+var track = Track.fromAsset('assets/billyrock.acc');
+var player = SoundPlayer.noUI();
+player.onStopped = () => player.release();
+player.play(track);
+
+```
+
+Its important to call `player.release()` when you have finished with the playback otherwise you can leave the playback hardware locked an unavailable to other apps.
+
+# OS Shade (using the OS's media UI)
+
+```dart
+var player = SoundPlayer.withUI();
+player.onStopped = ({wasUser}) => player.release();
+player.play(Track.fromFile('sample.blit', codec: Codec.mp3));
+```
+
+
+## Control the OSs' UI
+
+The OSs' media player has three buttons, skip forward, skip backwards and pause.
+By default the skip buttons are disabled and the pause button enabled.
+
+You can modify the the state of these buttons with the `SoundPlayer.withUI` constructor.
+
+```dart
+var player = SoundPlayer.withUI(canPause:true, canSkipBackward:false
+	, canSkipForward: true);
+player.onStopped =  ({wasUser}) => player.release();
+player.play(Track.fromFile('sample.blit', codec: Codec.mp3));
+```
+
+## Display artist details
+You can also have the OSs' audio player display the artist details by
+specifying properties on a `Track`.
+
+```dart
+var track = Track.fromFile('sample.aac');
+track.title = 'Reckless';
+track.artist = 'Sounds';
+track.albumArtUrl = 'http://some image url';
+
+var player = SoundPlayer.withUI()
+player.onStopped = ({wasUser}) => player.release();
+player.fromTrack(track);
+```
+The title, artist and album art will be displayed on the OSs' Audio Player.
+
+
+# Focus
+`Sounds` allows you to control the `Audio Focus` during playback.
+
+Audio Focus allows you to control how you playback interacts with any other app which is also doing playback.
+
+The app that currently has the 'Audio Focus' is considered to be the primary audio which normally equates to 'this one should be the loudest'.  The different focus modes dictate how the volume of any other audio being played will be affected.
+
+AudioFocus supports the following Modes:
+
+| Mode | Description |
+| --- | ---
+| focusAndKeepOthers | request focus and allow other audio to continue playing at their current volume.
+| focusAndStopOthers | request focus and stop other audio playing
+| focusAndHushOthers | request focus and reduce the volume of other players. In the Android world this is know as 'Duck Others' (but that is a really stupid name :).
+| abandonFocus | relinquish the audio focus.
+
+Each of the `Sounds` media players will automatically request the focus using `AudioFocus.focusAndHushOthers`.
+
+You can explicity request and abandon focus as you play audio:
+
+```dart 
+player.requestFocus(); // Get the audio focus
+player.play(track);
+// wait
+player.play(track2);
+player.abandonFocus(); // Release the audio focus
+```
+
+
+# Seek player
+
+When using the `SoundPlayer` you can seek to a specific position in the audio stream before or whilst playing the audio.
+
+```dart
+await player.seekTo(Duration(seconds: 1));
+```
+
+# Setting volume.
+The volume is a value between 0.0 and 1.0. 
+The volume defaults to 1.0.
+
+Note: this method is under review and may be moved to an argument on the `play` method.
+Currently, volume can only be changed when the player is running. 
+You must ensure that the play method has completed before calling
+setVolume.
+
+```dart
+
+var player = SoundPlayer.noUI();
+await player.play(fileUri);
+player.setVolume(0.1);
+```
+
+
+# Monitoring
+
+Sounds uses streams to allow you to monitor both recording and playback progress.
+
+You can now use a StreamBuilder which will greatly simplify the construction of UI components (or you can use one of the new Sounds UI widgets).
+
+To obtain a subscription to the `SoundPlayer` stream:
+
+```dart 
+var Stream<PlaybackDisposition> = SoundPlayer.noUI().dispositionStream(interval);
+```
+
+The result is a stream of `PlaybackDisposition`s which includes both the audio's duration (length) and current position.
+
+# System pauses
+`Sounds` aims to be a good citizen and play nicely with other media players. To this end `Sounds` listens to OS application pause/resume events. This essentially means that if you application is sent to the background then `Sounds` will stop playback and release any audio resources that it is holding.
+
+When you app is brought back to the foreground `Sounds` will automatically resume playback from where the audio left off.
+
+# Cleanup
+Once you have finished using the `SoundPlayerUI` you MUST call the `release` method to release any audio resources held by the player.
+
+You MUST also ensure that the player has been released when your widget is detached from the ui.
+
+You will often do this in a widgets dispose method:
+
+```dart
+@override
+void dispose() {
+	player.release();
+	super.dispose();
+}
+```
