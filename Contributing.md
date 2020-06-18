@@ -44,6 +44,13 @@ Abbreviations in variable, method and class names should be avoided.
 
 The code should attempt to adhere to conventions that are recognizable to the broader Flutter community and any recommend by the Google Flutter team.
 
+# Minimise included packages
+Dart suffers from dll hell (where different package version from different dependencies conflict).
+To avoid being a source of dll hell we should aim to include the minimal set of package dependencies possible.
+We will have to balance this requirement with effort and long term maintenance issues.
+
+ReCase is a good example. In reviewing the code base I found we had only used 3-4 lines of code from the package. So I copied those lines into our own class.  Minimal maintenance will be required and we have eliminated usage of a popular package.
+
 
 # Prefer dart over Java or Objective-C
 If functionallity can be implemented in Dart then it should be implemented in Dart.
