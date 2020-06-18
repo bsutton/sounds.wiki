@@ -26,25 +26,16 @@ The Sounds package includes the following features
 
 The key classes are:
 
-## Api classes
-
-QuickPlay - instantly play an audio file (no ui). Perfect for the odd beep.
-
-Track - Defines a track including the artist details and the audio media.
-
-Album - play a collection of tracks via the OSs' audio UI.
-
-SoundPlayer - provides an api for playing audio including pause/resume/seek.
-
-SoundRecorder - api for recording audio.
-
-## Widgets
-
-SoundPlayerUI - displays an HTML 5 style audio controller widget.
-
-SoundRecorderUI - displays a recording widget.
-
-RecorderPlaybackController - pairs a SoundPlayerUI and SoundRecorderUI to provide a co-ordinated recording/playback UI.
-
-Note: there are some limitations on the supported codecs. See the [codec] section below.
+| Class | Usage |
+| --- | --- |
+[SoundPlayerUI](https://github.com/bsutton/sounds/wiki/SoundPlayerUI) | A Flutter Widget Audio Player 
+[SoundRecorderUI](https://github.com/bsutton/sounds/wiki/SoundRecorderUI) | A Flutter Widget for recording
+[QuickPlay](https://github.com/bsutton/sounds/wiki/QuickPlay) | Plays an audio file without a UI.
+[SoudPlayer.noUI](https://github.com/bsutton/sounds/wiki/SoundPlayer) |  API to playback audio with fine grained control
+[SoundPlayer.withUI](https://github.com/bsutton/sounds/wiki/SoundPlayer) | API to playback audio using the OS's Shade (media player)
+[SoundRecorder](https://github.com/bsutton/sounds/wiki/SoundRecorder) | API to record audio with fine grained control.
+[Track](https://github.com/bsutton/sounds/wiki/Track) | Container for audio used by all of the above classes.
+[Codec](https://github.com/bsutton/sounds/wiki/Codec) | Defines what Codec is being used.
+[RecorderPlaybackController](https://github.com/bsutton/sounds/wiki/RecorderPlaybackController) | Flutter InheritedWidget used to co-ordinate Recording and Playback in a single UI.
+[Albums](https://github.com/bsutton/sounds/wiki/Albums) | Play a sequence of Tracks via the OS's Shade (media player)
 
