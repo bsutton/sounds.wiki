@@ -1,3 +1,9 @@
+# Overview
+
+The CodecHelper class provides some convenience methods for dealing with Codecs.
+
+Note: this class is under review and is likely to change.
+
 # Informations on a audio file
 
 There are two utilities functions that you can use to have informations on a file.

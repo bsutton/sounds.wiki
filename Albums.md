@@ -1,4 +1,4 @@
-# Albums
+# Overview
 Sounds supports the concept of Albums which are, as you would expect, a collection of `Track`s which can be played in order.
 
 The `Album` uses the OSs Media Player to display the tracks as they are played.

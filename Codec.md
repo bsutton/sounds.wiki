@@ -1,4 +1,4 @@
-# Codecs
+# Overview
 The `Codec` class allows you to select the Codec to record to or play from.
 
 

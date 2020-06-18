@@ -1,6 +1,9 @@
+# Overview
+
+## TODO this section needs reviewing as I don't think it is correct it also breaks our stated purpose of being OS agnostic.
 
 
-## TODO this section needs reviewing as I don't think it is correct.
+
 ## The android documentation stats that requestFocus should be called on the play() callback which we do by default.
 Before controlling the focus with `requestFocs()` you must call `iosSetCategory()` on iOS or `androidAudioFocusRequest()` on Android. `requesFocus()` and `androidAudioFocusRequest()` are useful if you want to `hush others` (in android terminology duck others).
 Those functions are probably called just once when the app starts.

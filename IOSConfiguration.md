@@ -1,4 +1,7 @@
-- On _iOS_ you need to add a usage description to `info.plist`:
+# Overview
+Once you have added the `Sounds` dependency to you pubspec.yaml you need to modify your iOS `info.plist` file.
+
+You need to set an appropriate message for the `NSMicrophoneUsageDescription` field.
 
   ```xml
   <key>NSMicrophoneUsageDescription</key>
@@ -9,9 +12,3 @@
   </array>
   ```
 
-- On _Android_ you need to add a permission to `AndroidManifest.xml`:
-
-  ```xml
-  <uses-permission android:name="android.permission.RECORD_AUDIO" />
-  <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-  ```

@@ -1,4 +1,4 @@
-# Sounds
+# Overview
 
 The Sounds package is a Flutter package that provides audio **recording** and **playback** functionality for both the `android` and `ios` platforms.
 
