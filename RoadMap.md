@@ -21,6 +21,8 @@ The API is intended to provide a complete and simple api for audio playback and 
 
 The API now needs to be reviewed by the community in order to include any feed back/improvements before we create a fixed 1.0 version of the api.
 
+Remove FFMpeg and codec conversion into a separate package to reduce bloat in the core package and make codec conversion an optional inclusion.
+
 ## Under review
 The main area of concern with the API is the use of Codecs. The current Codec enum describes both a codec and a container.
 
