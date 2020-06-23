@@ -106,7 +106,7 @@ The set of known file extensions are:
 | Codec.wav |  .wav |
 | Codec.flac |  .flac|
 
-If the `Track` class is unable to determine the `Codec` of the Track then it will throw a `CodecNotSupportedException`.
+If the `Track` class is unable to determine the `Codec` of the Track then it will throw a `MediaFormatNotSupportedException`.
 
 You can control the `Codec` explicitly by passing the `Codec` to the `Track` class.
 
