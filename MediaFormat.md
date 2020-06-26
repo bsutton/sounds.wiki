@@ -1,5 +1,8 @@
 # Overview
-The `Codec` class allows you to select the Codec to record to or play from.
+The `MediaFormat` class allows you to select the Codec and Container to record to and when doing conversions.
+
+Both Android and iOS are able to automatically detect the format of and audio file when doing playback. You simply have make certain that you select a supported MediaFormat.
+
 
 
 
@@ -7,7 +10,7 @@ The `Codec` class allows you to select the Codec to record to or play from.
 
 The following codecs are supported by sounds:
 
-|                 | AAC | OGG/Opus | CAF/Opus | MP3 | OGG/Vorbis | PCM |
+|                 | AAC/ADTS | Opus/Ogg | Opus/Caf | MP3 | OGG/Vorbis | PCM |
 | :-------------- | :-: | :------: | :------- | :-- | :--------- | :-- |
 | iOS recording     | Yes |   Yes    | Yes      | No  | No         | Yes |
 | iOS playback     | Yes |   Yes    | Yes      | Yes | No         | Yes |
