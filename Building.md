@@ -9,6 +9,8 @@ As such you need access to both an iOS and an Android build environment.
 # Visual Code
 When I'm working purely on the Dart code in Sounds I prefer to use Visual Code.
 
+You will need to install the dart-code extension and the Flutter extension.
+
 # Android Studio
 
 If you need to edit debug the Java Code then Android Studio is required (Visual Code's Java dev cycle is still crap at this point).
