@@ -52,7 +52,7 @@ Wait for Android Studio to sync the Gradle settings. This can take a while.
 
 Once complete select
 
-Build | Make Projet
+Build | Make Project
 
 If the `Make Project` setting is still disabled then the gradle sync probably hasn't finished.
 
