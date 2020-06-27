@@ -6,6 +6,52 @@ Sounds contains plugins for both iOS and Android in order to implement a core fe
 
 As such you need access to both an iOS and an Android build environment.
 
+# Git Clone
+Clone the three `Sounds` related projects under a common root directory:
+
+```
+mkdir dev
+cd dev
+git clone git@github.com:bsutton/sounds.git
+git clone git@github.com:bsutton/sounds_common.git
+
+# optional, only required if you need to work on codec conversions.
+git clone git@github.com:bsutton/sounds_codec.git
+```
+
+
+# Common configuration
+You MUST define FLUTTER_ROOT:
+```
+export FLUTTER_ROOT=/home/bsutton/apps/flutter
+```
+
+You will also need to create a `local.properties` file in your `sounds\android` directory with content similar to:
+
+Adjust the paths to match your system.
+
+`sounds\android\local.properties`
+```
+sdk.dir=/home/bsutton/Android/Sdk
+flutter.sdk=/home/bsutton/apps/flutter
+flutter.buildMode=debug
+flutter.versionCode=1
+```
+
+And for your example create:
+
+`sounds\example`android\local.properties`
+```
+sdk.dir=/home/bsutton/Android/Sdk
+flutter.sdk=/home/bsutton/apps/flutter
+flutter.buildMode=debug
+flutter.versionCode=1
+```
+
+If you are going to build `sounds_codec` then you will need the above `local.properties` files under the `sounds_codec` directory.
+The `sounds_common` project does NOT require these paths as it does not have any platform specific code.
+
+
 # Visual Code
 When I'm working purely on the Dart code in Sounds I prefer to use Visual Code.
 
@@ -22,23 +68,21 @@ Find the Plugins entry and the select Flutter from the Marketplace and install i
 ## Import Sounds
 Import `Sounds` into Android Studio using these [instructions](https://medium.com/codespace69/how-to-import-existing-flutter-project-in-android-studio-aa9d9e5c77b)
 
-## local.properties
-Check the `local.properties` file under the `sounds/android` directory.
-Ensure that it has the following entries (with the paths altered according to your system).
-
-```
-flutter.buildMode=debug
-flutter.versionName=1.0.0
-# change this path
-flutter.sdk=/home/bsutton/apps/flutter
-
-# change this path
-sdk.dir=/home/bsutton/Android/Sdk
-flutter.versionCode=1
-```
-
 
 ## Building with Android Studio
+
+### Initialise the project
+Before opening `sounds` or `sounds_codec` in Android Studio you MUST first build the example app from the cli.
+
+```
+cd sounds\example
+flutter build apk
+cd sounds_codec\example
+flutter build apk
+```
+
+You can now import the project into Android Studio.
+
 After importing `Sounds` into Android Studio you need to ensure the 'top' level 'sounds' directory is selected
 in your Project view.
 
@@ -57,7 +101,6 @@ Once complete select
 Build | Make Project
 
 If the `Make Project` setting is still disabled then the gradle sync probably hasn't finished.
-
 
 
 
