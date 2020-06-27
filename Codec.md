@@ -1,9 +1,9 @@
 # Overview
-The `Codec` class allows you to select the Codec to record to or play from.
+The `MediaFormat` class allows you to select the MediaFormat to record to or play from.
 
 
 
-## Codec compatibility
+## MediaFormat compatibility
 
 The following codecs are supported by sounds:
 
@@ -14,7 +14,7 @@ The following codecs are supported by sounds:
 | Android recording | Yes |    No    | No       | No  | No         | No  |
 | Android playback | Yes |   Yes    | No       | Yes | Yes        | Yes |
 
-This table will be updated as codecs are added.
+This table will be updated as MediaFormat are added.
 
 
-See the [codec](https://pub.dev/documentation/sounds/latest/codec/codec-library.html) documentation for details on the supported codecs.
+See the [MediaFormat](https://pub.dev/documentation/sounds/latest/mediaformat/mediaformat-library.html) documentation for details on the supported MediaFormat.

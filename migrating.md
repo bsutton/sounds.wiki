@@ -3,11 +3,11 @@
 
 ## Playback
 
-In the Sounds package the `TrackPlayer` and `FlutterSoundPlayer` have been depreacted in favor of a single class `SoundPlayer`.
+In the Sounds package the `ShadePlayer` and `FlutterSoundPlayer` have been depreacted in favor of a single class `SoundPlayer`.
 
 `SoundPlayer` now has two constructors:
 
-Code that previously used `TrackPlayer` should now call the `SoundPlayer.withUI()` constructor.
+Code that previously used `ShadePlayer` should now call the `SoundPlayer.withUI()` constructor.
 
 Code that used the `FlutterSoundPlayer` should now call the `SoundPlayer.noUI()` constructor.
 

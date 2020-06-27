@@ -57,7 +57,7 @@ import 'package:sounds/sounds.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 void main() {
-  var recordingPath = Track.tempFile(Codec.aacADTS);
+  var recordingPath = Track.tempFile(MediaFormat.aacADTS);
   runApp(SoundExampleApp._internal(recordingPath));
 }
 
@@ -66,7 +66,7 @@ class SoundExampleApp extends StatelessWidget {
 
   //
   SoundExampleApp._internal(String recordingPath)
-      : _track = Track.fromFile(recordingPath, codec: Codec.aacADTS);
+      : _track = Track.fromFile(recordingPath, mediaFormat: MediaFormat.aacAdts);
 
   @override
   Widget build(BuildContext context) {

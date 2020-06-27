@@ -8,14 +8,17 @@ The `SoundRecorder` class records audio into a [Track](Track).
 
 As of this time the `SoundRecorder` can only record into a Track that has been created using `Track.fromFile()`.
 
-## Codec selection
-The Track defines the [Codec](Codec) that will be used to record the audio. You should select the Codec carefully. 
-Codec.aac is generally the best chooice as it is supported on both platforms.
+## MediaFormat selection
+The Track defines the [MediaFormat](MediaFormat) that will be used to record the audio. You should select the MediaFormat carefully. 
+NativeMediaFormat.aacAdts is generally the best chooice as it is supported on both platforms.
 
-### Native Codecs 
-Each platform (Android/iOS) natively supports a small set of Codecs. If you choose a non native Codec then `Sounds` will record the audio in a native Codec and then transcode the recording to the selected Codec. The transacoding process can be resource intesive.
+### Native MediaFormat 
+Each platform (Android/iOS) natively supports a small set of MediaFormat. If you choose a non native MediaFormat then `Sounds` throw a MediaFormatNotSupportedException.
 
-The follow table details the navively support Codecs on each platform.
+To obtain a recording in a not native MediaFormat record the audio and then use the `Sounds_codec` package to transcode the results into the desired MediaFormat.
+
+
+The follow table details the navively support MediaFormat on each platform.
 
 |                 | AAC | OGG/Opus | CAF/Opus | MP3 | OGG/Vorbis | PCM |
 | :-------------- | :-: | :------: | :------- | :-- | :--------- | :-- |
@@ -41,7 +44,7 @@ When the play the recording to the user use QuickPlay and finally when QuickPlay
 In the real world you probably want to save the recording rather than just deleting it.
 
 ```dart
-var recording = Track.tempFile(Codec.aac);
+var recording = Track.tempFile(MediaFormat.aacAdts);
 var track = Track.fromFile(recording);
 var recorder = SoundRecorder();
 recorder.onStopped = ({wasUser}) {
@@ -141,7 +144,7 @@ To stop a recording you call `SoundRecorder.stop()`.
 
 ```dart
 var recorder = SoundRecorder();
-recorder.record(Track.fromFile('path to file', codec: Codec.aac));
+recorder.record(Track.fromFile('path to file', mediaFormat: MediaFormat.aacAdts));
 
 
 /// some widget event

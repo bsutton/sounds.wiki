@@ -44,14 +44,14 @@ Release a stable 1.0 version.
 
 # Mid Term goals
 
-## Split Codec support into a separate package
+## Split MediaFormat transcoding into a separate package
 The current project has both a light and a heavy flavor which supports a small or broader set of components via the ffmpeg library.
 
-The issue [Re-architect codec support into separate packages](https://github.com/bsutton/sounds/issues/3) describes a plan to move codec support into separate packages that will allow users to pick and choose which codecs they need to support in their application.
+The issue [Re-architect codec support into separate packages](https://github.com/bsutton/sounds/issues/3) describes a plan to move MediaFormat support into separate packages that will allow users to pick and choose which MediaFormat they need to support in their application.
 
 This will allow users to minimize the size of their application.
 
-It will also allow third parties to add support for additional codecs.
+It will also allow third parties to add support for additional MediaFormat.
 
 # Long Term goals
 

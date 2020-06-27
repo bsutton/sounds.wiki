@@ -61,8 +61,6 @@ The `fromFile` constructor is used if you are dynamically loading audio files in
 This might be as the result of recording on the app or you might retrieve the audio from a REST API or a URL (consider `fromURL` in this case).
 
 ## fromBuffer
-When playing an audio file from a buffer you MUST provide the codec.
-
 To play a track from a buffer use:
 
 ```dart
@@ -72,7 +70,7 @@ Uint8List buffer = (await rootBundle.load('assets/samples/audio.mp3'))
     	.buffer
     	.asUint8List();
 
-Track.fromBuffer(buffer, codec: Codec.mp3)
+Track.fromBuffer(buffer)
 QuickPlay.fromTrack(track, volume: 1.0);
 ```
 
@@ -85,36 +83,13 @@ QuickPlay.fromTrack(track, volume: 1.0);
 ```
 
 
-# Codecs
-The `Track` class needs to known what [Codec](Codec) is being used to store the track.
+# MediaFormat
+When recording to or transcoding from a `Track` class you need to pass the [MediaFormat](MediaFormat).
 
-If you pass a file to the `Track` it will attempt to guess the Codec based on the file's extension.
+When doing playback you must pass an audio file that is encoded using a supported MediaFormat or an MediaFormatNotSupportedException will be thrown.
 
-The set of known file extensions are:
-
-| Codec  | Extension | 
-| :-------------- | :-: |
-| Codec.aacADTS | .aac | 
-| Codec.opusOGG | .opus |
-| Codec.cafOpus | .caf |
-| Codec.mp3 |  .mp3 |
-| Codec.vorbisOGG |  .ogg |
-| Codec.pcm |  .wav |
-| Codec.aacLC |  .aac |
-| Codec.aac3GP | .aac |
-| Codec.aacMP4 |  .aac |
-| Codec.wav |  .wav |
-| Codec.flac |  .flac|
-
-If the `Track` class is unable to determine the `Codec` of the Track then it will throw a `MediaFormatNotSupportedException`.
-
-You can control the `Codec` explicitly by passing the `Codec` to the `Track` class.
-
-To play a track from a file use:
-```dart
-var track = Track.fromFile('/path/to/media', codec: Codec.aac);
-QuickPlay.fromTrack(track, volume: 1.0);
-```
+If you are looking to play an audio file that is encoded using a non native MediaFormat you 
+must transcode the audio file to a supported MediaFormat. See the Sounds_codec package for tools for transcoding audio.
 
 # Meta Data
 Tracks also allow you to store meta data about the track.
@@ -142,15 +117,15 @@ temp directory. This can be useful when using the recording api.
 
   You are responsible for deleting the file once done.
   
-  The temp file name will be of the form`<uuid>.<codec>`.
+  The temp file name will be of the form`<uuid>.<mediaformat>`.
   
-  The [codec] has no affect on this file except to set the file's extension.
+  The [MediaFormat] has no affect on this file except to set the file's extension.
   
    You could still be really stupid and save data in some other format
    into this file. But you're not that stupid are you :)
   
 ```dart
-   var file = Track.tempfile(Codec.mp3)
+   var file = Track.tempfile(MediaFormat.mp3)
    print(file);
    > /tmp/12asf7890a234.mp3
 ```

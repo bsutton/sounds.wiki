@@ -42,7 +42,7 @@ Its important to call `player.release()` when you have finished with the playbac
 ```dart
 var player = SoundPlayer.withUI();
 player.onStopped = ({wasUser}) => player.release();
-player.play(Track.fromFile('sample.blit', codec: Codec.mp3));
+player.play(Track.fromFile('sample.blit'));
 ```
 
 
@@ -57,7 +57,7 @@ You can modify the the state of these buttons with the `SoundPlayer.withUI` cons
 var player = SoundPlayer.withUI(canPause:true, canSkipBackward:false
 	, canSkipForward: true);
 player.onStopped =  ({wasUser}) => player.release();
-player.play(Track.fromFile('sample.blit', codec: Codec.mp3));
+player.play(Track.fromFile('sample.blit'));
 ```
 
 ## Display artist details
