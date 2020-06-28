@@ -65,7 +65,7 @@ The `Album` class provides an easy to use method of utilising a single session w
 
 
 ```dart
-var player = SoundPlayer.withUI();
+var player = SoundPlayer.withShadeUI();
 
 var track = Track.fromFile('sample.aac');
 track.title = 'Corona Virus Rock';

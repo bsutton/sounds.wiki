@@ -7,7 +7,7 @@ In the Sounds package the `ShadePlayer` and `FlutterSoundPlayer` have been depre
 
 `SoundPlayer` now has two constructors:
 
-Code that previously used `ShadePlayer` should now call the `SoundPlayer.withUI()` constructor.
+Code that previously used `ShadePlayer` should now call the `SoundPlayer.withShadeUI()` constructor.
 
 Code that used the `FlutterSoundPlayer` should now call the `SoundPlayer.noUI()` constructor.
 

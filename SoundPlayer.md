@@ -9,9 +9,9 @@ The `SoundPlayer` operates in one of two modes:
 | Type | Constructor | Description |
 | --- | --- | --- |
 | Headless | SoundPlayer.noUI() | audio is played back with no UI. You need to build your own UI to control playback. |
-| OS Shade | SoundPlayer.withUI() | the OS's built in media player (often referred to as the Shade) is displayed allowing audio playback to be controlled. Using the Shade allows the user to control the audio even if their phone is locked. |
+| OS Shade | SoundPlayer.withShadeUI() | the OS's built in media player (often referred to as the Shade) is displayed allowing audio playback to be controlled. Using the Shade allows the user to control the audio even if their phone is locked. |
 
-A `SoundPlayer` can be reused to play mulitiple audio tracks. This is particularly useful if you are using the `SoundPlayer.withUI()` constructor as it means you can transition from one `Track` to the next track with the OS' media player 'flickering' as you change tracks.
+A `SoundPlayer` can be reused to play mulitiple audio tracks. This is particularly useful if you are using the `SoundPlayer.withShadeUI()` constructor as it means you can transition from one `Track` to the next track with the OS' media player 'flickering' as you change tracks.
 
 
 ## Alternatives
@@ -19,7 +19,7 @@ If you simply want to play an audio file from start to end with control (e.g. pl
 
 If you need a Widget to allow the user to control playback then use [SoundPlayerUI.noUI()](SoundPlayerUI).
 
-If you need to play audio and allow the user to control the audio via the OS's Shade (the OS' built in audio controller) then use [SoundPlayerUI.withUI()].
+If you need to play audio and allow the user to control the audio via the OS's Shade (the OS' built in audio controller) then use [SoundPlayerUI.withShadeUI()].
 
 
 # Headless Playback (no UI)
@@ -40,7 +40,7 @@ Its important to call `player.release()` when you have finished with the playbac
 # OS Shade (using the OS's media UI)
 
 ```dart
-var player = SoundPlayer.withUI();
+var player = SoundPlayer.withShadeUI();
 player.onStopped = ({wasUser}) => player.release();
 player.play(Track.fromFile('sample.blit'));
 ```
@@ -51,10 +51,10 @@ player.play(Track.fromFile('sample.blit'));
 The OSs' media player has three buttons, skip forward, skip backwards and pause.
 By default the skip buttons are disabled and the pause button enabled.
 
-You can modify the the state of these buttons with the `SoundPlayer.withUI` constructor.
+You can modify the the state of these buttons with the `SoundPlayer.withShadeUI` constructor.
 
 ```dart
-var player = SoundPlayer.withUI(canPause:true, canSkipBackward:false
+var player = SoundPlayer.withShadeUI(canPause:true, canSkipBackward:false
 	, canSkipForward: true);
 player.onStopped =  ({wasUser}) => player.release();
 player.play(Track.fromFile('sample.blit'));
@@ -70,7 +70,7 @@ track.title = 'Reckless';
 track.artist = 'Sounds';
 track.albumArtUrl = 'http://some image url';
 
-var player = SoundPlayer.withUI()
+var player = SoundPlayer.withShadeUI()
 player.onStopped = ({wasUser}) => player.release();
 player.fromTrack(track);
 ```
