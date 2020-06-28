@@ -2,7 +2,7 @@
 
 Note: as of June/2020 the flutter gradle build tools still require Java 8 and will NOT work with Java 11.
 
-Sounds contains plugins for both iOS and Android in order to implement a core features.
+Sounds contains plugins for both iOS and Android in order to implement core features.
 
 As such you need access to both an iOS and an Android build environment.
 
@@ -33,9 +33,9 @@ You MUST define FLUTTER_ROOT:
 export FLUTTER_ROOT=/home/bsutton/apps/flutter
 ```
 
-You will also need to create a `local.properties` file in your `sounds\android` directory with content similar to:
+You will also need to create a `local.properties` file in your `sounds\android` directory with content similar to: (Adjust the paths to match your system.)
 
-Adjust the paths to match your system.
+
 
 `sounds\android\local.properties`
 ```
@@ -47,7 +47,7 @@ flutter.versionCode=1
 
 And for your example create:
 
-`sounds\example`android\local.properties`
+`sounds\example\android\local.properties`
 ```
 sdk.dir=/home/bsutton/Android/Sdk
 flutter.sdk=/home/bsutton/apps/flutter
@@ -66,7 +66,7 @@ You will need to install the dart-code extension and the Flutter extension.
 
 # Android Studio
 
-If you need to edit debug the Java Code then Android Studio is required (Visual Code's Java dev cycle is still crap at this point).
+If you need to edit/debug the Java Code then Android Studio is required (Visual Code's Java dev cycle is still crap at this point).
 
 ## Install the Flutter Plugin
 Open 'File | Settings'
@@ -90,7 +90,7 @@ flutter build apk
 
 You can now import the project into Android Studio.
 
-After importing `Sounds` into Android Studio you need to ensure the 'top' level 'sounds' directory is selected
+After importing `Sounds` into Android Studio you need to ensure the top level 'sounds' directory is selected
 in your Project view.
 
 To build the `Sounds` Java Code:
@@ -121,7 +121,8 @@ Run
 ```
 cd sounds\example
 flutter build ios --no-codesign
-flutter build ios - fails need to run xcode first.
+
 ```
+Now import the project into xcode and build.
 
 

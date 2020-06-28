@@ -7,7 +7,7 @@ In the Sounds package the `ShadePlayer` and `FlutterSoundPlayer` have been depre
 
 `SoundPlayer` now has two constructors:
 
-Code that previously used `ShadePlayer` should now call the `SoundPlayer.withShadeUI()` constructor.
+Code that previously used `TrackPlayer` should now call the `SoundPlayer.withShadeUI()` constructor.
 
 Code that used the `FlutterSoundPlayer` should now call the `SoundPlayer.noUI()` constructor.
 
@@ -23,7 +23,7 @@ The new `play` methods replaces both `startPlayer(uri)` and `startPlayerFromBuff
 
 ## subscription
 
-In the SoundPlayer the original `SoundPlayer` subscription model is now been unified into a single stream via:
+In the `Sounds` the original `SoundPlayer` subscription model is now been unified into a single stream via:
 
 ```dart 
 var Stream<PlaybackDisposition> = SoundPlayer.noUI().dispositionStream(interval);

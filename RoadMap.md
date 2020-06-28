@@ -21,14 +21,20 @@ The API is intended to provide a complete and simple api for audio playback and 
 
 The API now needs to be reviewed by the community in order to include any feed back/improvements before we create a fixed 1.0 version of the api.
 
-Remove FFMpeg and codec conversion into a separate package to reduce bloat in the core package and make codec conversion an optional inclusion.
+~~Remove FFMpeg and codec conversion into a separate package to reduce bloat in the core package and make codec conversion an optional inclusion.~~
 
 ## Under review
-The main area of concern with the API is the use of Codecs. The current Codec enum describes both a codec and a container.
 
-The issue [Wrap Codec in a MediaFormat](https://github.com/bsutton/sounds/issues/5) describes a solution that clearly defines the Codec and Container and allows us to specifiy other details relating to the Media Format such as channels and bit rate.
+~~The main area of concern with the API is the use of Codecs. The current Codec enum describes both a codec and a container.~~
 
-Using a MediaFormat also opens the way for [Re-architect codec support into separate packages](https://github.com/bsutton/sounds/issues/3) as it will allow us to fully describe the media format when doing codec translation.
+~~The issue [Wrap Codec in a MediaFormat](https://github.com/bsutton/sounds/issues/5) describes a solution that clearly defines the Codec and Container and allows us to specifiy other details relating to the Media Format such as channels and bit rate.~~
+
+Using a MediaFormat also opens the way for [Re-architect codec support into separate packages](https://github.com/bsutton/sounds/issues/3) as it will allow us to fully describe the media format when doing codec translation. The [sounds_codec](https://github.com/bsutton/sounds_codec) project has been started to host this code.
+
+We need to review and make decision on.
+* Audio focus
+* iosSetCategory
+
 
 ## Improvements to the standard Widgets
 
@@ -45,13 +51,15 @@ Release a stable 1.0 version.
 # Mid Term goals
 
 ## Split MediaFormat transcoding into a separate package
-The current project has both a light and a heavy flavor which supports a small or broader set of components via the ffmpeg library.
+~~The current project has both a light and a heavy flavor which supports a small or broader set of components via the ffmpeg library.~~
 
 The issue [Re-architect codec support into separate packages](https://github.com/bsutton/sounds/issues/3) describes a plan to move MediaFormat support into separate packages that will allow users to pick and choose which MediaFormat they need to support in their application.
 
 This will allow users to minimize the size of their application.
 
 It will also allow third parties to add support for additional MediaFormat.
+
+The [sounds_codec](https://github.com/bsutton/sounds_codec) hosts this work.
 
 # Long Term goals
 

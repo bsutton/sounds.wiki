@@ -11,16 +11,21 @@ The `SoundPlayer` operates in one of two modes:
 | Headless | SoundPlayer.noUI() | audio is played back with no UI. You need to build your own UI to control playback. |
 | OS Shade | SoundPlayer.withShadeUI() | the OS's built in media player (often referred to as the Shade) is displayed allowing audio playback to be controlled. Using the Shade allows the user to control the audio even if their phone is locked. |
 
-A `SoundPlayer` can be reused to play mulitiple audio tracks. This is particularly useful if you are using the `SoundPlayer.withShadeUI()` constructor as it means you can transition from one `Track` to the next track with the OS' media player 'flickering' as you change tracks.
+A `SoundPlayer` can be reused to play mulitiple audio tracks. This is particularly useful if you are using the `SoundPlayer.withShadeUI()` constructor as it means you can transition from one `Track` to the next track without the OS' media player 'flickering' as you change tracks.
 
 
 ## Alternatives
-If you simply want to play an audio file from start to end with control (e.g. play a beep) the you should consider using [QuickPlay](QuickPlay).
+If you simply want to play an audio file from start to end without any controls (e.g. play a beep) the you should consider using [QuickPlay](QuickPlay).
 
 If you need a Widget to allow the user to control playback then use [SoundPlayerUI.noUI()](SoundPlayerUI).
 
-If you need to play audio and allow the user to control the audio via the OS's Shade (the OS' built in audio controller) then use [SoundPlayerUI.withShadeUI()].
+If you need to play audio and allow the user to control the audio via the OS's Shade (the OS' built in audio controller) then use `SoundPlayerUI.withShadeUI()`.
 
+
+# Supported Media
+`Sounds` only support audio media formats (codec) that the OS supports natively. If you need to play audio from a non-native source then you need to transcode the media first.
+
+See [MediaFormat](MediaFormat) for additional details on supported formats.
 
 # Headless Playback (no UI)
 The `SoundPlayer` uses the `Track` class as the source of audio. 
@@ -35,7 +40,7 @@ player.play(track);
 
 ```
 
-Its important to call `player.release()` when you have finished with the playback otherwise you can leave the playback hardware locked an unavailable to other apps.
+Its important to call `player.release()` when you have finished with the playback otherwise you can leave the playback hardware locked and unavailable to other apps.
 
 # OS Shade (using the OS's media UI)
 
@@ -80,7 +85,7 @@ The title, artist and album art will be displayed on the OSs' Audio Player.
 # Focus
 `Sounds` allows you to control the `Audio Focus` during playback.
 
-Audio Focus allows you to control how you playback interacts with any other app which is also doing playback.
+Audio Focus allows you to control how your playback interacts with any other app which is also doing playback.
 
 The app that currently has the 'Audio Focus' is considered to be the primary audio which normally equates to 'this one should be the loudest'.  The different focus modes dictate how the volume of any other audio being played will be affected.
 
@@ -91,7 +96,7 @@ AudioFocus supports the following Modes:
 | focusAndKeepOthers | request focus and allow other audio to continue playing at their current volume.
 | focusAndStopOthers | request focus and stop other audio playing
 | focusAndHushOthers | request focus and reduce the volume of other players. In the Android world this is know as 'Duck Others' (but that is a really stupid name :).
-| abandonFocus | relinquish the audio focus.
+| abandonFocus | relinquish the audio focus. If another app takes the focus we will now be treated as the 'other' app.
 
 Each of the `Sounds` media players will automatically request the focus using `AudioFocus.focusAndHushOthers`.
 
@@ -133,9 +138,9 @@ player.setVolume(0.1);
 
 # Monitoring
 
-Sounds uses streams to allow you to monitor both recording and playback progress.
+Sounds uses Dart streams to allow you to monitor both recording and playback progress.
 
-You can now use a StreamBuilder which will greatly simplify the construction of UI components (or you can use one of the new Sounds UI widgets).
+You can use a StreamBuilder which will greatly simplify the construction of UI components (or you can use one of the new Sounds UI widgets).
 
 To obtain a subscription to the `SoundPlayer` stream:
 
@@ -151,7 +156,7 @@ The result is a stream of `PlaybackDisposition`s which includes both the audio's
 When you app is brought back to the foreground `Sounds` will automatically resume playback from where the audio left off.
 
 # Cleanup
-Once you have finished using the `SoundPlayerUI` you MUST call the `release` method to release any audio resources held by the player.
+Once you have finished using the `SoundPlayer` you MUST call the `release` method to release any audio resources held by the player.
 
 You MUST also ensure that the player has been released when your widget is detached from the ui.
 

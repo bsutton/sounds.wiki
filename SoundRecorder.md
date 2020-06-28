@@ -6,16 +6,16 @@ If you need a widget then you should be using `SoundRecorderUI`.
 
 The `SoundRecorder` class records audio into a [Track](Track).
 
-As of this time the `SoundRecorder` can only record into a Track that has been created using `Track.fromFile()`.
+As of this time the `SoundRecorder` can only record into a Track that has been created using `Track.fromFile()` and the `MediaFormat` must be a natively supported format.
 
 ## MediaFormat selection
-The Track defines the [MediaFormat](MediaFormat) that will be used to record the audio. You should select the MediaFormat carefully. 
-NativeMediaFormat.aacAdts is generally the best chooice as it is supported on both platforms.
+The Track defines the [MediaFormat](MediaFormat) that will be used to record the audio. You should select the `MediaFormat` carefully. 
+`AdtsAacMediaFormat` is generally the best chooice as it is supported on both platforms.
 
 ### Native MediaFormat 
-Each platform (Android/iOS) natively supports a small set of MediaFormat. If you choose a non native MediaFormat then `Sounds` throw a MediaFormatNotSupportedException.
+Each platform (Android/iOS) natively supports a small set of MediaFormat. If you choose a non native MediaFormat then `Sounds` throw a `MediaFormatException`.
 
-To obtain a recording in a not native MediaFormat record the audio and then use the `Sounds_codec` package to transcode the results into the desired MediaFormat.
+To obtain a recording in a not native `MediaFormat`, record the audio and then use the [sounds_codec](https://github.com/bsutton/sounds_codec) package to transcode the results into the desired `MediaFormat`.
 
 
 The follow table details the navively support MediaFormat on each platform.
@@ -25,27 +25,27 @@ The follow table details the navively support MediaFormat on each platform.
 | iOS      | Yes |   Yes    | Yes      | No  | No         | Yes |
 | Android  | Yes |    No    | No       | No  | No         | No  |
 
+Note: the support formats does vary depending on the SDK Version. Call `MediaFormat.isNativeEncoder` with the desired `MediaFormat` to determine of the format is supported on the current OS/SDK version.
+`AdtsAacMediaFormat` is the safest as it is supported on both OS's and has been for some time.
 
 
 ## Recording
 To record you must specify the `Track` to record into using the `Track.fromFile` constructor.
 The Track file MUST exists and should be empty. When you start recording any existing content will be deleted.
 
-Once you have finished recording you MUST release the recorder.
+Once you have finished recording you MUST release the `SoundRecorder` instance by calling `SoundRecorder.release()`.
 
-When you have finished with your `SoundRecorder` you MUST call `SoundRecorder.release()`.
+In the following example we create a temporary file to record into. 
 
-In the following example we create a temporary file to recording. 
+Once recording is stopped the `onStopped` method will be called. 
 
-Create a track and then recording into the track. Once recording is stopped the `onStopped` method will be called. 
-
-When the play the recording to the user use QuickPlay and finally when QuickPlay completes we delete the temporary recording.
+We then play the recording to the user use QuickPlay and finally when QuickPlay completes we delete the temporary recording.
 
 In the real world you probably want to save the recording rather than just deleting it.
 
 ```dart
-var recording = Track.tempFile(MediaFormat.aacAdts);
-var track = Track.fromFile(recording);
+var recording = Track.tempFile(WellKnownMediaFormat.AdtsAac);
+var track = Track.fromFile(recording, mediaFormat: WellKnownMediaFormat.AdtsAac);
 var recorder = SoundRecorder();
 recorder.onStopped = ({wasUser}) {
 	recorder.release();
@@ -65,6 +65,7 @@ recorder.stop();
 
 ```
 
+
 # Permissions
 In order to record audio you need to request access to the devices microphone.
 
@@ -75,7 +76,7 @@ If the appropriate permissions are not available a `RecordingPermissionException
 You might want to look at the package [permission_handler](https://pub.dev/packages/permission_handler) to obtain the required permissions.
 
 
-The `SoundRecorder` class however does provide method to delay the permission request until it is actually required. `SoundRecorder` provides a callback that is called just before recording starts. You can use this call back to prompt the user for the required permissions.
+The `SoundRecorder` class however does provide method to delay the permission request until it is actually required. `SoundRecorder` provides a callback that is called just before recording starts. You can use this callback to prompt the user for the required permissions.
 
 ```dart
 var recorder = SoundRecorder();
@@ -83,18 +84,23 @@ recorder.onRequestPermissions(() => askUserForPermission());
 recorder.start(track);
 ```
 
-# Encoding
-When you start a recording you can control the quality of the recording.
 
-Note: this api is under review and the quality settings may be moved to a proposed class `MediaFormat`.
+## Recording quality
+
+You can control the audio quality of a recording via the `MediaFormat` used when you create the `Track` you are going to record into.
 
 ```dart
-var recorder = SoundRecorder();
-recorder.start(track, sampleRate: 16000,
-    numChannels: 1,
-    bitRate: 16000,
-    audioSource: AudioSource.mic,
-    quality: Quality.low);
+var track = Track.fromFile(recording, mediaFormat: AdtsAacMediaFormat(
+     sampleRate :16000,
+     numChannels : 1,
+     bitRate : 16000,
+)
+);
+
+recorder.onStopped = ({wasUser}) {
+	recorder.release();
+});
+recorder.record(track, audioSource: AudioSource.mic);
 ```
 
 The above examples uses the default values so you can exclude any you don't need to change.

@@ -3,7 +3,7 @@ If you are building your own widget you might want to display a progress bar tha
 
 The easiest way to do this is via the `SoundPlayerUI` widget but if you want to write your own then you will want to use the `dispositionStream` with a StreamBuilder.
 
-To use a `dispositionStream` you need to create an `SoundPlayer`.
+To use a `dispositionStream` you need to create an `SoundPlayer` instance.
 
 ```dart
 class MyWidgetState

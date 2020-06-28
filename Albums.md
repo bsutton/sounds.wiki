@@ -1,7 +1,7 @@
 # Overview
 Sounds supports the concept of Albums which are, as you would expect, a collection of `Track`s which can be played in order.
 
-The `Album` uses the OSs Media Player to display the tracks as they are played.
+The `Album` uses the OSs Media Player (Shade) to display the tracks as they are played.
 
 A user can use the skip back, forward and pause buttons to navigate the album.
 
@@ -19,7 +19,7 @@ var album = Album.fromTracks([
 player.onStopped = ({wasUser}) => player.release();
 album.play();
 ```
-By default an Ablum displays the OSs' audio UI.
+By default an Ablum displays the OSs' audio UI (Shade).
 You can suppress the UI via by passing in `SoundPlayer.noUI()` to the Album in which case the `Tracks` will be played sequentially until they complete. (I'm not certain this is actually useful).
 
 ```dart

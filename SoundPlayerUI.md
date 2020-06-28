@@ -15,6 +15,15 @@ The SoundPlayerUI widget allows you to playback audio from multiple sources:
 * URL
 * Buffer
 
+# MediaFormat
+When using the `SoundPlayerUI` you MUST pass a `Track` that has been initialised with a supported `MediaFormat`.
+
+The Widget needs to obtain the duration of the audio that it is play and that can only be done if we know the `MediaFormat` of the Widget.
+
+If you pass a `Track` that wasn't constructed with a `MediaFormat` then a `MediaFormatException` will be thrown.
+
+The `MediaFormat` must also be natively supported by the OS. See [MediaFormat](MediaFormat) for additional details on checking for a supported format.
+
 ## Example:
 ```dart
 
@@ -25,7 +34,7 @@ var playerStateKey = GlobalKey<SoundPlayerUIState>();
 
 void initState()
 {
-   track = Track.fromAsset('assets/rock.mp3');
+   track = Track.fromAsset('assets/rock.mp3', mediaFormat: Mp3MediaFormat());
 }
 
 Widget build(BuildContext build)
@@ -41,10 +50,10 @@ Widget build(BuildContext build)
 
 ```
 
-Sounds uses [Track](Track) as the primary method of handing around audio data.
+`Sounds` uses [Track](Track) as the primary method of handing around audio data.
 
 
-You can also dynamically load a `Track` from when the user clicks the 'Play' button on the SoundPlayerUI widget. 
+You can also dynamically load a `Track` when the user clicks the 'Play' button on the `SoundPlayerUI` widget. 
 This allows you to delay the decision on what Track is going to be played until the user clicks the 'Play' button.
 
 ```dart
@@ -54,7 +63,7 @@ Track track;
 
 void initState()
 {
-   track = Track.fromAsset('assets/rock.mp3');
+   track = Track.fromAsset('assets/rock.mp3', mediaFormat: Mp3MediaFormat());
 }
 
 Widget build(BuildContext build)
@@ -65,7 +74,7 @@ Widget build(BuildContext build)
 Future<Track> loadTrack()
 {
     Track track;
-    track = Track.fromAsset('assets/rock.mp3');
+    track = Track.fromAsset('assets/rock.mp3', mediaFormat: Mp3MediaFormat());
 
     track.title = "Asset playback.";
     track.artist = "By sounds";

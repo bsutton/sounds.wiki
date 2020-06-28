@@ -13,7 +13,7 @@ Open you pubspec.yaml file and find the `dependencies` section.
 
 ``` yaml
 dependencies:
-  sounds: ^0.8.0
+  sounds: ^0.9.1
 ```  
 
 To determine the latest version of `Sounds` see the install details at [pub.dev/sounds](https://pub.dev/packages/sounds#-installing-tab-).

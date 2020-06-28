@@ -10,7 +10,7 @@ The Sounds package supports playback from:
 * Assets
 * Files
 * URL
-* Native Streams (with sync).
+* Data Buffers
 
 ## Features
 The Sounds package includes the following features

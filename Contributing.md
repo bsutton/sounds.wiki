@@ -8,9 +8,9 @@ So how can you get involved?
 
 The objective of the `Sounds` project is to provide audio playback and recording on iOS and Android within the Flutter framework.
 
-`Sounds` will deliver a simple to use but complete API as well as a set of 'ready to use' Widgets.
+`Sounds` aims to deliver a simple to use but complete API as well as a set of 'ready to use' Widgets.
 
-A key objective of `Sounds` is to provide an OS agnostic api. That is the intent is to avoid OS specific features exposed via the UI.
+A key objective of `Sounds` is to provide an OS agnostic api. That is, the intent is to avoid OS specific features exposed via the UI.
 A developer should be able to use the `Sounds` tooling without consideration as to the OS they are running on.
 
 # Documentation
@@ -42,7 +42,7 @@ Careful consideration is to be given to what methods/class are exposed as part o
 
 Abbreviations in variable, method and class names should be avoided.
 
-The code should attempt to adhere to conventions that are recognizable to the broader Flutter community and any recommend by the Google Flutter team.
+The code should attempt to adhere to conventions that are recognizable to the broader Flutter community and any recommended by the Google Flutter team.
 
 # Minimise included packages
 Dart suffers from dll hell (where different package version from different dependencies conflict).
@@ -58,8 +58,8 @@ If functionallity can be implemented in Dart then it should be implemented in Da
 Any code written in Java or Objective-C takes twice as much labour to support and debugging in these environments is still less than ideal on the Flutter platform.
 
 # Unit Tests
-Current `Sounds` has no unit tests. This is an issue that we will need to remedy sooner rather than later.
-In the early stages of the project will be linient on code submitted without unit tests but as we move forward there will be an expectation for all code to be submitted with unit tests.
+Currently `Sounds` has no unit tests. This is an issue that we will need to remedy sooner rather than later.
+In the early stages of the project we will be linient on code submitted without unit tests but as we move forward there will be an expectation for all code be submitted with unit tests.
 
 
 

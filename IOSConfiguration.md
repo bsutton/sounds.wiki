@@ -5,7 +5,7 @@ You need to set an appropriate message for the `NSMicrophoneUsageDescription` fi
 
   ```xml
   <key>NSMicrophoneUsageDescription</key>
-    <string>This sample uses the microphone to record your speech and convert it to text.</string>
+    <string>My app uses the microphone to record your speech and convert it to text.</string>
   <key>UIBackgroundModes</key>
   <array>
   	<string>audio</string>

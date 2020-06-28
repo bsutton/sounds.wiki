@@ -6,10 +6,9 @@ The `RecorderPlaybackController` is an InheritedWidget which allows the  [SoundR
 
 [SoundRecorderUI](SoundRecorderUI) and [SoundPlayerUI](SoundPlayerUI) widgets will automatically search for and attach to the nearest `RecorderPlaybackController` above them in the widget tree.
 
-Due to the automated nature of the linkage you need to be careful where you place a `RecorderPlaybackController` in your widget tree to avoid unintentional connections.
+Due to the automated nature of the linkage you need to be careful where you place a `RecorderPlaybackController` in your widget tree to avoid unintentional connections. Keep the `RecorderPlaybackController` as close to the other two widgets as possible.
 
-
-
+The `RecorderPlaybackController` MUST be above `SoundPlayerUI` and the `SoundRecorderUI` widgets in the Widget tree.
 
 # Example:
 This example is from the example app. It demonstrates how to create a Recorder `SoundRecorderUI` linked to a `SoundPlayerUI`. 
