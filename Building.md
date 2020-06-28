@@ -19,6 +19,13 @@ git clone git@github.com:bsutton/sounds_common.git
 git clone git@github.com:bsutton/sounds_codec.git
 ```
 
+If you want to locally edit the wiki then you can clone it as well.
+
+```
+git clone git@github.com:bsutton/sounds.wiki.git
+```
+
+
 
 # Common configuration
 You MUST define FLUTTER_ROOT:
@@ -103,6 +110,18 @@ Build | Make Project
 If the `Make Project` setting is still disabled then the gradle sync probably hasn't finished.
 
 
+# osx
 
+Tools
+* java - I used brew to install java.
+* xcode 
+
+Run
+
+```
+cd sounds\example
+flutter build ios --no-codesign
+flutter build ios - fails need to run xcode first.
+```
 
 
