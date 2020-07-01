@@ -15,6 +15,44 @@ The Track defines the [MediaFormat](MediaFormat) that will be used to record the
 ### Native MediaFormat 
 Each platform (Android/iOS) natively supports a small set of MediaFormat. If you choose a non native MediaFormat then `Sounds` throw a `MediaFormatException`.
 
+When creating a `Track` to record to you must specify the `MediaFormat`. You can either directly use one of the `MediaFormats` derived from `NativeMediaFormat` or use the convenience class `WellKnowMediaFormats`.
+
+The set of supported `NativeMediaFormat` classes are:
+
+* MediaFormat
+* AdtsAacMediaFormat
+* OggOpusMediaFormat
+* CafOpusMediaFormat
+* Mp3MediaFormat
+* OggVorbisMediaFormat
+* PCMMediaFormat
+
+The `WellKnownMediaFormats` classes exposes the following properties:
+
+```dart
+class WellKnownMediaFormats {
+  /// Native MediaFormat for adts/aac
+  static AdtsAacMediaFormat adtsAac = AdtsAacMediaFormat();
+
+  /// MediaFormat for caf/opus
+  static CafOpusMediaFormat cafOpus = CafOpusMediaFormat();
+
+  /// MediaFormat pcm
+  static PCMMediaFormat pcm = PCMMediaFormat();
+
+  /// MediaFormat ogg/opus
+  static OggOpusMediaFormat oggOpus = OggOpusMediaFormat();
+
+  /// Native MediaFormat ogg/vorbis
+  static OggVorbisMediaFormat oggVorbis = OggVorbisMediaFormat();
+
+  /// Native MediaFormat mp3
+  static MP3MediaFormat mp3 = MP3MediaFormat();
+}
+```
+
+
+
 To obtain a recording in a non-native `MediaFormat`, record the audio using one of the `NativeMediaFormats` and then use the [sounds_codec](https://github.com/bsutton/sounds_codec) package to transcode the results into the desired `MediaFormat`.
 
 
@@ -24,7 +62,7 @@ The follow table details the navively support MediaFormat on each platform.
 | :-------------- | :-: | :------: | :------- | :-- | :--------- | :-- |
 | iOS      | Yes |   Yes    | Yes      | No  | No         | Yes |
 | Android  | Yes |    No    | No       | No  | No         | No  |
-|MediaFormat|AdtsAacMediaFormat|OggOpusMediaFormat|CafOpusMediaFormat|Mp3MediaFormat|OggVorbisMediaFormat|PCMMediaFormat|
+
 
 Note: the supported formats does vary depending on the SDK Version. Call `MediaFormat.isNativeEncoder` on the desired `MediaFormat` to determine if the format is supported on the current OS/SDK version.
 `AdtsAacMediaFormat` is the safest as it is supported on both OS's and has been for some time.
