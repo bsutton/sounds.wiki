@@ -63,7 +63,7 @@ player.play(Track.fromFile('sample.blit'));
 ```
 
 ## Avoiding flicker
-When using the OS' Media Player and you transition between tracks make certain you use the same instance of the `SoundPlayer`.
+When using the OS' Media Player (via `SoundPlayer.withShadeUI()`) and you transition between tracks make certain you use the same instance of the `SoundPlayer`.
 
 If you create a new instance of the `SoundPlayer` for each track then the OS' Media Player will flicker between tracks.
 
