@@ -15,7 +15,7 @@ The Track defines the [MediaFormat](MediaFormat) that will be used to record the
 ### Native MediaFormat 
 Each platform (Android/iOS) natively supports a small set of MediaFormat. If you choose a non native MediaFormat then `Sounds` throw a `MediaFormatException`.
 
-To obtain a recording in a not native `MediaFormat`, record the audio and then use the [sounds_codec](https://github.com/bsutton/sounds_codec) package to transcode the results into the desired `MediaFormat`.
+To obtain a recording in a non-native `MediaFormat`, record the audio using one of the `NativeMediaFormats` and then use the [sounds_codec](https://github.com/bsutton/sounds_codec) package to transcode the results into the desired `MediaFormat`.
 
 
 The follow table details the navively support MediaFormat on each platform.
@@ -24,8 +24,9 @@ The follow table details the navively support MediaFormat on each platform.
 | :-------------- | :-: | :------: | :------- | :-- | :--------- | :-- |
 | iOS      | Yes |   Yes    | Yes      | No  | No         | Yes |
 | Android  | Yes |    No    | No       | No  | No         | No  |
+|MediaFormat|AdtsAacMediaFormat|OggOpusMediaFormat|CafOpusMediaFormat|Mp3MediaFormat|OggVorbisMediaFormat|PCMMediaFormat|
 
-Note: the support formats does vary depending on the SDK Version. Call `MediaFormat.isNativeEncoder` with the desired `MediaFormat` to determine of the format is supported on the current OS/SDK version.
+Note: the supported formats does vary depending on the SDK Version. Call `MediaFormat.isNativeEncoder` on the desired `MediaFormat` to determine if the format is supported on the current OS/SDK version.
 `AdtsAacMediaFormat` is the safest as it is supported on both OS's and has been for some time.
 
 
