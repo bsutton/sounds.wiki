@@ -70,7 +70,8 @@ If you create a new instance of the `SoundPlayer` for each track then the OS' Me
 In this case you won't want to call `player.release()` when the track stops playing. Rather you need to track the player yourself and call release once you have stopped playing tracks. 
 
 This will often mean that you should call `player.release()` in your widgets `dispose()` method.
-```
+
+```dart
 SoundPlayer player;
 
 @override
