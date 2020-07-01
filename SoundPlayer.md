@@ -9,7 +9,7 @@ The `SoundPlayer` operates in one of two modes:
 | Type | Constructor | Description |
 | --- | --- | --- |
 | Headless | SoundPlayer.noUI() | audio is played back with no UI. You need to build your own UI to control playback. |
-| OS Shade | SoundPlayer.withShadeUI() | the OS's built in media player (often referred to as the Shade) is displayed allowing audio playback to be controlled. Using the Shade allows the user to control the audio even if their phone is locked. |
+| OS Shade | SoundPlayer.withShadeUI() | the OS' built in media player (often referred to as the Shade or Notification Area) is displayed allowing audio playback to be controlled. Using the Shade allows the user to control the audio even if their phone is locked. |
 
 A `SoundPlayer` can be reused to play mulitiple audio tracks. This is particularly useful if you are using the `SoundPlayer.withShadeUI()` constructor as it means you can transition from one `Track` to the next track without the OS' media player 'flickering' as you change tracks.
 
@@ -19,7 +19,7 @@ If you simply want to play an audio file from start to end without any controls 
 
 If you need a Widget to allow the user to control playback then use [SoundPlayerUI.noUI()](SoundPlayerUI).
 
-If you need to play audio and allow the user to control the audio via the OS's Shade (the OS' built in audio controller) then use `SoundPlayerUI.withShadeUI()`.
+If you need to play audio and allow the user to control the audio via the OS' Shade (the OS' built in audio player) then use `SoundPlayerUI.withShadeUI()`.
 
 
 # Supported Media
@@ -42,12 +42,13 @@ player.play(track);
 
 Its important to call `player.release()` when you have finished with the playback otherwise you can leave the playback hardware locked and unavailable to other apps.
 
-# OS Shade (using the OS's media UI)
+# OS Shade (using the OS' media UI)
 
-Both Android and iOS allow you to play audio via OS own media player.
+Both Android and iOS allow you to play audio via OS' own media player.
 
-The OS media player is displayed on the lock screen and/or the notification (shade) area.
+The OS media player is displayed on the lock screen and/or the notification area sometimes referred to as a Shade.
 
+`Sounds` allows you to play a Track using the OS' Shade.
 
 ```dart
 var player = SoundPlayer.withShadeUI();
@@ -93,7 +94,7 @@ player.play(Track.fromFile('sample.blit'));
 ```
 
 ## Display artist details
-You can also have the OSs' audio player display the artist details by
+You can also have the OS' audio player display the artist details by
 specifying properties on a `Track`.
 
 ```dart
