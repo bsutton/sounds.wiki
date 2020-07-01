@@ -82,6 +82,14 @@ Track.fromURL('https://file-examples.com/wp-content/uploads/2017/11/file_example
 QuickPlay.fromTrack(track, volume: 1.0);
 ```
 
+### Cacheing remote (URL) audio
+When using `Track.fromURL` `Sounds` must first fully cache the audio file before it can start playing.
+
+If you are using the `SoundPlayerUI` widget then the progress indicator will reflect the download progress.
+
+If you need better control over the caching process of audio then I would recommend that you pre-cache the audio and then pass it to `Sounds` using `Track.fromPath`.
+
+`Sounds` provides a convenience class [Downloader](Downloader) to help download remote content.
 
 # MediaFormat
 When recording to or transcoding from a `Track` class you need to pass the [MediaFormat](MediaFormat).
