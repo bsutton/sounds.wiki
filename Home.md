@@ -16,7 +16,7 @@ The Sounds package supports playback from:
 The Sounds package includes the following features
 * Play audio without any UI
 * Play audio using the built in SoundPlayerUI Widget.
-* Play audio using the OSs' Media Player - Shade
+* Play audio using the OSs' Media Player - Shade/Notification area.
 * Roll your own UI utilising the Sounds api.
 * Record audio without any UI
 * Record audio using the builtin SoundRecorderUI Widget.
