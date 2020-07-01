@@ -62,6 +62,32 @@ player.onStopped = ({wasUser}) => player.release();
 player.play(Track.fromFile('sample.blit'));
 ```
 
+## Avoiding flicker
+When using the OS' Media Player and you transition between tracks make certain you use the same instance of the `SoundPlayer`.
+
+If you create a new instance of the `SoundPlayer` for each track then the OS' Media Player will flicker between tracks.
+
+In this case you won't want to call `player.release()` when the track stops playing. Rather you need to track the player yourself and call release once you have stopped playing tracks. 
+
+This will often mean that you should call `player.release()` in your widgets `dispose()` method.
+```
+SoundPlayer player;
+
+@override
+void initState()
+{
+    super.initState();
+    player = SoundPlayer.withShadeUI();
+}
+
+@override
+void dispose()
+{
+    player.release();
+    super.dispose();
+}
+```
+
 
 ## Play in background
 If you use the OS' Shade then you can instruct Sounds to play the audio in the background.
