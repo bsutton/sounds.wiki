@@ -35,7 +35,7 @@ To playback a headless `Track` (i.e. without a UI)
 ```dart
 var track = Track.fromAsset('assets/billyrock.acc');
 var player = SoundPlayer.noUI();
-player.onStopped = () => player.release();
+player.onStopped = ({wasUser}) => player.release();
 player.play(track);
 
 ```

@@ -77,7 +77,7 @@ If you need a notification when `QuickPlay` completes then you can register a ca
 var track = Track.fromAsset('assets/rock.wav');
 
 var quickPlayer = QuickPlay.fromTrack(track, volume: 1.0);
-quickPlayer.onStopped(() => print('playback has ended'));
+quickPlayer.onStopped(({wasUser}) => print('playback has ended'));
 
 ```
 

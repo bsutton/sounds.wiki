@@ -51,7 +51,7 @@ recorder.onStopped = ({wasUser}) {
 	recorder.release();
     /// recording has finished so play it back to the user.
 	var quickPlay = QuickPlay.fromTrack(track);
-     quickPlay.onStopped(() {
+     quickPlay.onStopped(({wasUser}) {
          /// delete the temp file now we are done with it.
          File(recording).delete();
      });
