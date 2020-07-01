@@ -50,6 +50,28 @@ player.onStopped = ({wasUser}) => player.release();
 player.play(Track.fromFile('sample.blit'));
 ```
 
+```dart
+var player = SoundPlayer.withShadeUI();
+player.onStopped = ({wasUser}) => player.release();
+player.play(Track.fromFile('sample.blit'));
+```
+
+
+## Play in background
+If you use the OS Shade then you can instruct Sounds to play the audio in the background.
+
+Normally when playing audio, if your application is switched to the background then your audio will stop.
+If you pass the playInBackground flag then your audio will continue playing even whilst your app is in the background.
+
+
+```dart
+var player = SoundPlayer.withShadeUI(playInBackground:true);
+player.onStopped = ({wasUser}) => player.release();
+player.play(Track.fromFile('sample.blit'));
+```
+
+
+
 
 ## Control the OSs' UI
 
@@ -139,6 +161,15 @@ player.setVolume(0.1);
 # Monitoring
 
 Sounds uses Dart streams to allow you to monitor both recording and playback progress.
+
+If you are playing from a URL (`Track.fromURL`) then the progress will also reflect the download progress.
+
+The `PlaybackDisposition` class contains the following fields:
+ * state - indicates the playback state (PlaybackDispositionState)[PlaybackDispositionState].
+ * progress - when the `state` is `loading` indicates the loading progress using a  value from 0.0 to 1.0. 1.0 indicating that loading has completed. When loading from a URL source we may not be able to show progress in which case the value will remain at 0.0 for the entire download. At the end of the download the progress will be set to 1.0.
+ * position - when state is `playing` then indicates the playback position as a time offset from the start of the audio.
+ * duration - the duration of the audio. Reflects the duration of the audio being played.
+
 
 You can use a StreamBuilder which will greatly simplify the construction of UI components (or you can use one of the new Sounds UI widgets).
 
