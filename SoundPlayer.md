@@ -44,6 +44,11 @@ Its important to call `player.release()` when you have finished with the playbac
 
 # OS Shade (using the OS's media UI)
 
+Both Android and iOS allow you to play audio via OS own media player.
+
+The OS media player is displayed on the lock screen and/or the notification (shade) area.
+
+
 ```dart
 var player = SoundPlayer.withShadeUI();
 player.onStopped = ({wasUser}) => player.release();
@@ -58,7 +63,7 @@ player.play(Track.fromFile('sample.blit'));
 
 
 ## Play in background
-If you use the OS Shade then you can instruct Sounds to play the audio in the background.
+If you use the OS' Shade then you can instruct Sounds to play the audio in the background.
 
 Normally when playing audio, if your application is switched to the background then your audio will stop.
 If you pass the playInBackground flag then your audio will continue playing even whilst your app is in the background.
