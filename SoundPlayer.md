@@ -78,6 +78,15 @@ void initState()
 {
     super.initState();
     player = SoundPlayer.withShadeUI();
+    // called when the user taps the skip forward button on the OS' Media Player
+    player.onSkipForward = onSkipForward;
+}
+
+/// some 
+void onSkipForward()
+{
+   var track = getNextTrack();
+    player.play(track);
 }
 
 @override
