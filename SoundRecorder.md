@@ -83,24 +83,23 @@ We then play the recording to the user use QuickPlay and finally when QuickPlay 
 In the real world you probably want to save the recording rather than just deleting it.
 
 ```dart
-var recording = Track.tempFile(WellKnownMediaFormat.AdtsAac);
-var track = Track.fromFile(recording, mediaFormat: WellKnownMediaFormat.AdtsAac);
-var recorder = SoundRecorder();
-recorder.onStopped = ({wasUser}) {
-	recorder.release();
-    /// recording has finished so play it back to the user.
-	var quickPlay = QuickPlay.fromTrack(track);
-     quickPlay.onStopped(({wasUser}) {
-         /// delete the temp file now we are done with it.
-         File(recording).delete();
-     });
-});
-recorder.record(track);
+ var recording = Track.tempFile(WellKnownMediaFormats.adtsAac);
+    var track =
+        Track.fromFile(recording, mediaFormat: WellKnownMediaFormats.adtsAac);
+    var recorder = SoundRecorder();
+    recorder.onStopped = ({wasUser}) {
+      recorder.release();
 
+      /// recording has finished so play it back to the user.
+      var quickPlay = QuickPlay.fromTrack(track);
+      quickPlay.onStopped = (({bool wasUser}) {
+        /// delete the temp file now we are done with it.
+        File(recording).delete();
+      });
+    };
+    recorder.record(track);
 ...
-
-
-recorder.stop();
+    recorder.stop();
 
 ```
 
