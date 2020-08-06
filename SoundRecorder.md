@@ -174,9 +174,9 @@ See the [AudioSource](AudioSource) class for details on the available sources.
 Whilst recording you may want to monitor the progress of the recording. You can do this using by calling `SoundRecorder.dispositionStream`.
 
 ```dart
-    Stream<RecordingDisposition> stream =
-        SoundRecorder().dispositionStream(Duration(milliseconds: 100));
-
+    Stream<RecordingDisposition> stream = SoundRecorder()
+        .dispositionStream(interval: Duration(milliseconds: 100));
+    stream.listen((disposition) {});
 ```
 
 Typically you would consume the stream using a Flutter `StreamBuilder` but how you us it is up to you.
