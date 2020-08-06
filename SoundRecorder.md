@@ -117,9 +117,13 @@ You might want to look at the package [permission_handler](https://pub.dev/packa
 The `SoundRecorder` class however does provide method to delay the permission request until it is actually required. `SoundRecorder` provides a callback that is called just before recording starts. You can use this callback to prompt the user for the required permissions.
 
 ```dart
-var recorder = SoundRecorder();
-recorder.onRequestPermissions(() => askUserForPermission());
-recorder.start(track);
+    var recording = Track.tempFile(WellKnownMediaFormats.adtsAac);
+    var track =
+        Track.fromFile(recording, mediaFormat: WellKnownMediaFormats.adtsAac);
+
+    var recorder = SoundRecorder();
+    recorder.onRequestPermissions = (track) => askUserForPermission(track);
+    recorder.record(track);
 ```
 
 
@@ -128,17 +132,20 @@ recorder.start(track);
 You can control the audio quality of a recording via the `MediaFormat` used when you create the `Track` you are going to record into.
 
 ```dart
-var track = Track.fromFile(recording, mediaFormat: AdtsAacMediaFormat(
-     sampleRate :16000,
-     numChannels : 1,
-     bitRate : 16000,
-)
-);
+  var recording = Track.tempFile(WellKnownMediaFormats.adtsAac);
+    var track = Track.fromFile(recording,
+        mediaFormat: AdtsAacMediaFormat(
+          sampleRate: 16000,
+          numChannels: 1,
+          bitRate: 16000,
+        ));
 
-recorder.onStopped = ({wasUser}) {
-	recorder.release();
-});
-recorder.record(track, audioSource: AudioSource.mic);
+    var recorder = SoundRecorder();
+    recorder.onStopped = ({bool wasUser}) {
+      recorder.release();
+    };
+
+    recorder.record(track, audioSource: AudioSource.mic);
 ```
 
 The above examples uses the default values so you can exclude any you don't need to change.
@@ -150,12 +157,15 @@ The default audio source is the microphone. The set of supported sources is plat
 
 TODO: provide a table of supported sources and what we do when an invalid source is passed.
 
-You choose the audio source when calling `SoundRecorder.start()`.
+You choose the audio source when calling `SoundRecorder.record()`.
 
 ```dart
-var recorder = SoundRecorder();
-recorder.start(track, 
-    audioSource: AudioSource.mic);
+    var recording = Track.tempFile(WellKnownMediaFormats.adtsAac);
+    var track =
+        Track.fromFile(recording, mediaFormat: WellKnownMediaFormats.adtsAac);
+
+    var recorder = SoundRecorder();
+    recorder.record(track, audioSource: AudioSource.mic);
 ```
 
 See the [AudioSource](AudioSource) class for details on the available sources.
@@ -165,12 +175,14 @@ See the [AudioSource](AudioSource) class for details on the available sources.
 Whilst recording you may want to monitor the progress of the recording. You can do this using by calling `SoundRecorder.dispositionStream`.
 
 ```dart
-Stream<RecordingDisposition> stream = SoundRecorder(). dispositionStream(Duration(milliseonds: 100));
+    Stream<RecordingDisposition> stream =
+        SoundRecorder().dispositionStream(Duration(milliseconds: 100));
+
 ```
 
 Typically you would consume the stream using a Flutter `StreamBuilder` but how you us it is up to you.
 
-When subscribing to a `SoundRecorder` stream you may set an intervale. By default you will recieve an stream event every 10 milliseconds.
+When subscribing to a `SoundRecorder` stream you may set an interval. By default you will receive an stream event every 10 milliseconds.
 
 The `RecordingDisposition` object provided by the stream contains both the current duration of the recording and the current decibels (how load it is).
 
@@ -187,15 +199,14 @@ class RecordingDisposition {
 To stop a recording you call `SoundRecorder.stop()`.
 
 ```dart
-var recorder = SoundRecorder();
-recorder.record(Track.fromFile('path to file', mediaFormat: MediaFormat.aacAdts));
+ var recorder = SoundRecorder();
+    recorder.record(Track.fromFile('path to file',
+        mediaFormat: WellKnownMediaFormats.adtsAac));
 
-
-/// some widget event
-void onTap()
-{
-	recorder.stop();
-}
+    /// some widget event
+    void onTap() {
+      recorder.stop();
+    }
 ```
 
 ## Pause recorder
@@ -211,10 +222,10 @@ recorder.pause();
 
 If you pause the recording you need to resume the recording.
 
-On Android this API verb needs al least SDK-24.
+On Android this API verb needs at least SDK-24.
 
 ```dart
-recoder.resume();
+recorder.resume();
 ```
 
 ## cleanup
